@@ -308,12 +308,14 @@ def job_posting(d):
 def leer_computrabajo(t):
     def detalle(o):
         d = BeautifulSoup(pedir(o["url"]).text, "html.parser")
-        jp = job_posting(d)
-        if not jp or not jp.get("description"):
+        descripcion = limpio((job_posting(d) or {}).get("description"))
+        if not descripcion:  # a veces esos datos vienen rotos: se usa el texto que se ve en la página
+            descripcion = "\n".join(limpio(str(p)) for p in d.select('[div-link="oferta"] p.mbB:not(.fc_aux)'))
+        if not descripcion:
             raise SitioCaido("sin descripción")
         etiquetas = [" ".join(x.get_text(" ").split()) for x in d.select('[div-link="oferta"] span.tag.base')]
         requisitos = "\n".join(x.get_text(" ") for x in d.select('[div-link="oferta"] ul.disc li'))
-        o["texto"] = limpio(jp["description"]) + "\n" + limpio(requisitos) + "\n" + "\n".join(etiquetas)
+        o["texto"] = descripcion + "\n" + limpio(requisitos) + "\n" + "\n".join(etiquetas)
         o["salario"] = next((x for x in etiquetas if "$" in x or norm(x) == "a convenir"), "")
 
     out, vistos = [], set()
@@ -354,7 +356,8 @@ def leer_buscojobs(t):
         d = next_data(pedir(o["url"]).text).get("oferta") or {}
         if not d.get("Descripcion"):
             raise SitioCaido("sin descripción")
-        o["texto"] = "\n".join(limpio(d.get(k)) for k in ("Descripcion", "Horario", "Requisitos", "RequisitosMinimos") if d.get(k))
+        o["texto"] = "\n".join(("Horario: " if k == "Horario" else "") + limpio(d.get(k))
+                               for k in ("Horario", "Descripcion", "Requisitos", "RequisitosMinimos") if d.get(k))
         o["horario"] = limpio(d.get("Horario"))
         desde, hasta = d.get("SueldoDesde") or 0, d.get("SueldoHasta") or 0
         if desde or hasta:
