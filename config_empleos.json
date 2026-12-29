@@ -1,0 +1,56 @@
+{
+  "grupo_telegram": "",
+  "nombre_del_grupo": "Empleos",
+
+  "maximo_avisos_por_vuelta": 25,
+  "dias_maximos_publicado": 30,
+  "tiempo_maximo_segundos": 900,
+  "punta_del_este_sin_horario": true,
+
+  "sitios": [
+    {"nombre": "Uruguay Concursa", "tipo": "uruguay_concursa", "departamento": 10},
+    {"nombre": "Intendencia de Maldonado", "tipo": "intendencia", "url": "https://www.maldonado.gub.uy/Llamados_Laborales"},
+    {"nombre": "Noticias de la Intendencia y municipios", "tipo": "noticias", "url": "https://www.maldonado.gub.uy/noticias",
+     "organismo": "Intendencia de Maldonado / municipios", "publico": true},
+    {"nombre": "Cámara Empresarial de Maldonado", "tipo": "noticias", "url": "https://camaramaldonado.com/noticias/"},
+    {"nombre": "Computrabajo", "tipo": "computrabajo", "url": "https://uy.computrabajo.com/empleos-en-maldonado", "max_paginas": 20},
+    {"nombre": "BuscoJobs", "tipo": "buscojobs", "url": "https://www.buscojobs.com.uy", "max_paginas": 25},
+    {"nombre": "Jooble", "tipo": "jooble", "url": "https://uy.jooble.org",
+     "busquedas": ["", "administrativo", "cajera", "vendedor", "atención al cliente", "soporte técnico", "recepcionista", "aeropuerto"]},
+    {"nombre": "Indeed", "tipo": "indeed", "url": "https://uy.indeed.com", "max_paginas": 3}
+  ],
+
+  "entes_en_todo_el_pais": [
+    "Banco de la República", "Telecomunicaciones", "Usinas y Trasmisiones", "Obras Sanitarias",
+    "Banco de Previsión Social", "Combustibles, Alcohol", "Banco de Seguros", "Nacional de Correos",
+    "Banco Hipotecario", "Agencia Nacional de Vivienda"
+  ],
+
+  "zona_ideal": [
+    "sauce de portezuelo", "portezuelo", "solanas", "laguna del sauce", "aeropuerto", "ocean park",
+    "punta ballena", "chihuahua", "la capuera"
+  ],
+  "zona_punta_del_este": [
+    "punta del este", "pde", "la barra", "manantiales", "jose ignacio", "el chorro", "balneario buenos aires"
+  ],
+  "zona_no": [
+    "san carlos", "piriapolis", "pan de azucar", "aigua", "garzon", "solis", "gregorio aznarez",
+    "playa hermosa", "playa grande", "cerros azules", "pueblo eden"
+  ],
+
+  "puestos_si": [
+    "soporte", "help ?desk", "mesa de ayuda", "informatic[oa]s?", "it", "ti", "sistemas",
+    "servicio tecnico", "tecnic[oa].{0,25}(electronic|celular|computador|reparacion|pc|apple|redes|cctv)",
+    "electronic[oa]s?", "atencion al? (cliente|publico|usuario)s?", "atencion telefonica", "call ?center", "contact center",
+    "telefonista", "recepcion(ista)?s?", "customer", "vend\\w+", "ventas?", "comercial(es)?", "asesor\\w*", "retail",
+    "(auxiliar|asistente|encargad\\w+|personal).{0,12}(tienda|local|salon)s?", "administrativ\\w+", "administracion",
+    "secretari\\w+", "back ?office", "data entry", "digitador\\w*", "cajer\\w+", "caja", "bancari\\w+", "banca", "banco",
+    "aeropuerto", "aeroportuari\\w+", "check.?in", "aerolinea"
+  ],
+  "puestos_no": [
+    "laborator\\w+", "biolog\\w+", "quimic\\w+", "bioquimic\\w+", "microbiolog\\w+",
+    "contador\\w*", "licenciad\\w+", "lic", "ingenier\\w+", "abogad\\w+", "arquitect\\w+", "medic[oa]s?", "escriban\\w+",
+    "psicolog\\w+", "veterinari\\w+", "enfermer\\w+", "odontolog\\w+", "quimico farmaceutic\\w+", "economista",
+    "limpieza", "chofer\\w*", "cociner\\w+", "guardia"
+  ]
+}

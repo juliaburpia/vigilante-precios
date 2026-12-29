@@ -1,0 +1,61 @@
+name: Vigilar empleos
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      reporte:
+        description: "Mandarme por Telegram cuántos avisos leyó de cada sitio"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vigilar-empleos
+  cancel-in-progress: false
+
+jobs:
+  vigilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install "requests>=2.31" "beautifulsoup4>=4.12"
+
+      # La lista de avisos ya enviados vive en su propia rama (empleos-datos),
+      # así este vigilante nunca escribe en main ni se cruza con el de precios.
+      - name: Traer los avisos ya enviados
+        run: |
+          estado=0
+          git ls-remote --exit-code origin refs/heads/empleos-datos > /dev/null || estado=$?
+          if [ "$estado" = "0" ]; then
+            git fetch --depth 1 origin empleos-datos
+            git show FETCH_HEAD:empleos_enviados.json > empleos_enviados.json
+          elif [ "$estado" != "2" ]; then
+            echo "No se pudo consultar la rama empleos-datos"; exit 1
+          fi
+
+      - name: Revisar sitios de empleo
+        run: python empleos.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          REPORTE: ${{ (github.event_name == 'workflow_dispatch' && inputs.reporte) && '1' || '0' }}
+
+      - name: Guardar los avisos enviados
+        run: |
+          git config user.name "vigilante-empleos"
+          git config user.email "vigilante-empleos@users.noreply.github.com"
+          blob=$(git hash-object -w empleos_enviados.json)
+          tree=$(printf '100644 blob %s\templeos_enviados.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" -m "Actualizar avisos enviados")
+          git push --force origin "$commit:refs/heads/empleos-datos"
